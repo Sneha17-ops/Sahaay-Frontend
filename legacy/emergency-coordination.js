@@ -1,0 +1,636 @@
+export default `
+    <!-- Navigation -->
+    <nav class=\"nav-backdrop sticky top-0 z-50 shadow-lg\">
+        <div class=\"container mx-auto px-6 py-4\">
+            <div class=\"flex justify-between items-center\">
+                <div class=\"flex items-center space-x-4\">
+                    <div class=\"w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center shadow-lg transform hover:scale-105 transition-all\">
+                        <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-7 w-7\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M13 10V3L4 14h7v7l9-11h-7z\" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class=\"text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-200 to-blue-400\">
+                            Emergency Coordination Center
+                        </h1>
+                        <p class=\"text-blue-200 text-sm opacity-80\">Real-time Response Management</p>
+                    </div>
+                </div>
+                <div class=\"flex items-center space-x-6\">
+                    <a href=\"dashboard.html\" class=\"nav-link text-blue-100 hover:text-white flex items-center space-x-2\">
+                        <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z\" />
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href=\"agency-network.html\" class=\"nav-link text-blue-100 hover:text-white flex items-center space-x-2\">
+                        <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z\" />
+                        </svg>
+                        <span>Network</span>
+                    </a>
+                    <button onclick=\"showBroadcastModal()\" class=\"morphic-button px-6 py-2 text-white font-medium flex items-center space-x-2 hover:text-blue-100\">
+                        <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z\" />
+                        </svg>
+                        <span>Broadcast</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class=\"container mx-auto p-4\">
+        <!-- Emergency Status Section -->
+        <div class=\"glass-card p-8 mb-8 relative overflow-hidden\">
+            <div class=\"absolute top-0 right-0 w-1/3 h-full opacity-10\">
+                <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" class=\"w-full h-full text-red-500\">
+                    <path d=\"M12 2L2 12h3v8h6v-6h2v6h6v-8h3L12 2z\" />
+                </svg>
+            </div>
+            <div class=\"grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10\">
+                <div class=\"glass-card bg-opacity-20 p-6 rounded-xl border border-red-500/30 pulse\">
+                    <h3 class=\"text-lg font-semibold text-red-400 mb-2\">Active Emergencies</h3>
+                    <div class=\"flex items-center justify-between\">
+                        <span class=\"text-3xl font-bold text-white\">3</span>
+                        <span class=\"text-red-400\">
+                            <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-8 w-8\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z\" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <div class=\"glass-card bg-opacity-20 p-6 rounded-xl border border-blue-500/30\">
+                    <h3 class=\"text-lg font-semibold text-blue-400 mb-2\">Available Resources</h3>
+                    <div class=\"flex items-center justify-between\">
+                        <span class=\"text-3xl font-bold text-white\">242</span>
+                        <span class=\"text-blue-400\">
+                            <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-8 w-8\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10\" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <div class=\"glass-card bg-opacity-20 p-6 rounded-xl border border-green-500/30\">
+                    <h3 class=\"text-lg font-semibold text-green-400 mb-2\">Available Workers</h3>
+                    <div class=\"flex items-center justify-between\">
+                        <span class=\"text-3xl font-bold text-white\">156</span>
+                        <span class=\"text-green-400\">
+                            <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-8 w-8\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z\" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class=\"grid grid-cols-2 md:grid-cols-4 gap-6 mb-8\">
+            <a href=\"agency-network.html\" class=\"glass-card p-6 flex flex-col items-center justify-center text-center hover:bg-blue-800/20 transition-all group\">
+                <div class=\"w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center mb-4 transform group-hover:scale-110 transition-all shadow-lg\">
+                    <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-8 w-8\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z\" />
+                    </svg>
+                </div>
+                <h3 class=\"text-lg font-semibold text-white mb-2\">Agency Network</h3>
+                <p class=\"text-sm text-blue-200 opacity-80\">Connect and coordinate with other agencies</p>
+            </a>
+
+            <a href=\"ambulance-tracking.html\" class=\"glass-card p-6 flex flex-col items-center justify-center text-center hover:bg-red-800/20 transition-all group\">
+                <div class=\"w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center mb-4 transform group-hover:scale-110 transition-all shadow-lg\">
+                    <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-8 w-8\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10\" />
+                    </svg>
+                </div>
+                <h3 class=\"text-lg font-semibold text-white mb-2\">Ambulance Map</h3>
+                <p class=\"text-sm text-red-200 opacity-80\">Track and dispatch medical units</p>
+            </a>
+
+            <a href=\"fire-truck-map.html\" class=\"glass-card p-6 flex flex-col items-center justify-center text-center hover:bg-orange-800/20 transition-all group\">
+                <div class=\"w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center mb-4 transform group-hover:scale-110 transition-all shadow-lg\">
+                    <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-8 w-8\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z\" />
+                    </svg>
+                </div>
+                <h3 class=\"text-lg font-semibold text-white mb-2\">Fire Response</h3>
+                <p class=\"text-sm text-orange-200 opacity-80\">Monitor fire department resources</p>
+            </a>
+
+            <button onclick=\"showBroadcastModal()\" class=\"glass-card p-6 flex flex-col items-center justify-center text-center hover:bg-purple-800/20 transition-all group\">
+                <div class=\"w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center mb-4 transform group-hover:scale-110 transition-all shadow-lg\">
+                    <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-8 w-8\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z\" />
+                    </svg>
+                </div>
+                <h3 class=\"text-lg font-semibold text-white mb-2\">Broadcast Alert</h3>
+                <p class=\"text-sm text-purple-200 opacity-80\">Send emergency broadcasts</p>
+            </button>
+        </div>
+
+        <!-- Map and Agencies Section -->
+        <div class=\"grid grid-cols-1 md:grid-cols-3 gap-6\">
+            <!-- Map -->
+            <div class=\"md:col-span-2\">
+                <div class=\"glass-card p-2\">
+                    <div id=\"map\" class=\"rounded-lg\"></div>
+                </div>
+            </div>
+
+            <!-- Agency List -->
+            <div class=\"glass-card p-4 max-h-[600px] overflow-y-auto\">
+                <div class=\"flex justify-between items-center mb-4\">
+                    <h2 class=\"text-lg font-semibold\">Available Agencies</h2>
+                    <div class=\"relative\">
+                        <input type=\"text\" id=\"agency-search\" placeholder=\"Search...\" class=\"pl-8 pr-4 py-1 rounded-full bg-blue-800 bg-opacity-50 border-blue-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500\">
+                        <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-4 w-4 absolute left-2 top-2 text-blue-300\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\" />
+                        </svg>
+                    </div>
+                </div>
+                <div class=\"space-y-3\" id=\"agency-list\">
+                    <!-- Agency cards will be inserted here dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id=\"notification-container\" class=\"fixed top-5 right-5 z-50 flex flex-col space-y-3 max-w-md\"></div>
+
+    <!-- Broadcast Modal -->
+    <div id=\"broadcast-modal\" class=\"hidden fixed inset-0 bg-black bg-opacity-50 nav-backdrop flex items-center justify-center z-50\">
+        <div class=\"glass-card p-6 w-full max-w-lg\">
+            <h3 class=\"text-lg font-semibold mb-4\">Broadcast Emergency Alert</h3>
+            <div class=\"mb-4\">
+                <label class=\"block text-sm font-medium mb-1\">Alert Type</label>
+                <select id=\"alert-type\" class=\"w-full rounded-lg bg-blue-800 bg-opacity-50 border-blue-600 text-white px-3 py-2\" title=\"Alert type selection\">
+                    <option value=\"emergency\">Emergency Alert</option>
+                    <option value=\"evacuation\">Evacuation Order</option>
+                    <option value=\"warning\">Warning</option>
+                    <option value=\"info\">Information</option>
+                    <option value=\"earthquake\">Earthquake</option>
+                    <option value=\"flood\">Flood Warning</option>
+                    <option value=\"fire\">Fire Alert</option>
+                </select>
+            </div>
+            <div class=\"mb-4\">
+                <label class=\"block text-sm font-medium mb-1\">Message</label>
+                <textarea id=\"broadcast-message\" rows=\"4\" 
+                        class=\"w-full rounded-lg bg-blue-800 bg-opacity-50 border-blue-600 text-white px-3 py-2\"
+                        placeholder=\"Enter your alert message...\"></textarea>
+            </div>
+            <div class=\"flex justify-end space-x-3\">
+                <button onclick=\"closeBroadcastModal()\" class=\"px-4 py-2 rounded-lg bg-blue-800 bg-opacity-50 hover:bg-opacity-70 transition-all\">
+                    Cancel
+                </button>
+                <button onclick=\"sendBroadcast()\" class=\"morphic-button danger-button px-4 py-2 rounded-lg text-white\">
+                    Send Alert
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([20.5937, 78.9629], 5);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: ' OpenStreetMap contributors'
+        }).addTo(map);
+
+        let markers = {};
+        let activeEmergency = {
+            id: 1, // This would normally come from a database
+            type: 'Earthquake',
+            severity: 'High',
+            location: 'Downtown',
+            status: 'active'
+        };
+
+        // Function to declare emergency
+        async function declareEmergency() {
+            const confirmed = confirm('⚠️ EMERGENCY DECLARATION PROTOCOL ⚠️\n\nThis will notify all connected agencies and activate emergency response protocols. Continue?');
+            
+            if (confirmed) {
+                // Play emergency sound
+                document.getElementById('emergency-sound').play();
+                
+                // Update UI to show emergency state
+                document.getElementById('emergency-status').textContent = 'ACTIVE';
+                document.getElementById('emergency-status').classList.remove('bg-green-600');
+                document.getElementById('emergency-status').classList.add('bg-red-600', 'animate-pulse');
+                
+                // Update emergency details
+                document.getElementById('emergency-time').textContent = new Date().toLocaleTimeString();
+                document.getElementById('emergency-date').textContent = new Date().toLocaleDateString();
+                document.getElementById('emergency-level').textContent = 'Level 1 - Critical';
+                
+                try {
+                    // Send emergency declaration to server
+                    const response = await fetch('/api/emergencies', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            level: 1,
+                            timestamp: new Date().toISOString()
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        // Show success message
+                        alert('Emergency has been declared. All agencies have been notified.');
+                        // Play success sound
+                        document.getElementById('success-sound').play();
+                    } else {
+                        // Show error message
+                        alert('Error declaring emergency: ' + data.message);
+                        // Play emergency sound again for error
+                        document.getElementById('emergency-sound').play();
+                    }
+                } catch (error) {
+                    console.error('Error declaring emergency:', error);
+                    alert('Failed to declare emergency. Please try again.');
+                    // Play emergency sound again for error
+                    document.getElementById('emergency-sound').play();
+                }
+            }
+        }
+
+        // Function to load agencies
+        function loadAgencies() {
+            fetch('/api/agencies')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        updateAgencyList(data.data);
+                        updateMap(data.data);
+                        updateResourceCount(data.data);
+                    } else {
+                        console.error('Error loading agencies:', data.error);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        // Function to update agency list
+        function updateAgencyList(agencies) {
+            const list = document.getElementById('agency-list');
+            list.innerHTML = agencies.length ? agencies.map(agency => `
+                <div class=\"agency-card glass-card p-4 hover:bg-blue-800 hover:bg-opacity-20 transition-all\" data-id=\"${agency.id}\" data-name=\"${agency.name}\" data-type=\"${agency.type}\" data-phone=\"${agency.phone}\">
+                    <div class=\"flex justify-between items-start\">
+                        <div>
+                            <div class=\"font-semibold\">${agency.name}</div>
+                            <div class=\"text-sm text-blue-200\">Type: ${agency.type}</div>
+                            <div class=\"text-sm text-blue-200\">Phone: ${agency.phone}</div>
+                        </div>
+                        <div class=\"flex flex-col space-y-2\">
+                            <button onclick=\"contactAgency(${agency.id})\" class=\"contact-btn text-xs bg-blue-600 hover:bg-blue-700 px-2 py-1 rounded-full transition-all\">
+                                Contact
+                            </button>
+                            <button onclick=\"assignToEmergency(${agency.id})\" class=\"assign-btn text-xs bg-green-600 hover:bg-green-700 px-2 py-1 rounded-full transition-all\">
+                                Assign
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('') : '<div class=\"text-center text-gray-400 py-4\">No agencies available</div>';
+        }
+
+        // Function to update map
+        function updateMap(agencies) {
+            // Clear existing markers
+            Object.values(markers).forEach(marker => map.removeLayer(marker));
+            markers = {};
+
+            // Add new markers
+            agencies.forEach(agency => {
+                if (agency.latitude && agency.longitude) {
+                    const markerIcon = L.divIcon({
+                        className: 'custom-div-icon',
+                        html: `<div class=\"w-4 h-4 rounded-full bg-${getAgencyColor(agency.type)}-500 border-2 border-white\"></div>`,
+                        iconSize: [20, 20],
+                        iconAnchor: [10, 10]
+                    });
+                    
+                    const marker = L.marker([agency.latitude, agency.longitude], {icon: markerIcon})
+                        .bindPopup(`
+                            <div class=\"p-2\">
+                                <strong>${agency.name}</strong><br>
+                                Type: ${agency.type}<br>
+                                Phone: ${agency.phone}
+                            </div>
+                        `)
+                        .addTo(map);
+                    markers[agency.id] = marker;
+                }
+            });
+        }
+
+        // Function to get color based on agency type
+        function getAgencyColor(type) {
+            const colors = {
+                'ambulance': 'red',
+                'fire': 'orange',
+                'police': 'blue',
+                'medical': 'green',
+                'rescue': 'yellow'
+            };
+            return colors[type] || 'gray';
+        }
+
+        // Function to update resource count
+        function updateResourceCount(agencies) {
+            const resources = {
+                ambulance: 0,
+                'fire-truck': 0,
+                'medical-team': 0,
+                'rescue-team': 0
+            };
+
+            agencies.forEach(agency => {
+                if (agency.resources) {
+                    const agencyResources = typeof agency.resources === 'string' 
+                        ? JSON.parse(agency.resources) 
+                        : agency.resources;
+                    
+                    if (Array.isArray(agencyResources)) {
+                        agencyResources.forEach(resource => {
+                            if (resources[resource] !== undefined) {
+                                resources[resource]++;
+                            }
+                        });
+                    }
+                }
+            });
+
+            document.getElementById('resource-count').innerHTML = `
+                <div class=\"bg-blue-800 bg-opacity-30 p-2 rounded-lg\">Ambulances: <span class=\"font-semibold\">${resources.ambulance}</span></div>
+                <div class=\"bg-blue-800 bg-opacity-30 p-2 rounded-lg\">Fire Trucks: <span class=\"font-semibold\">${resources['fire-truck']}</span></div>
+                <div class=\"bg-blue-800 bg-opacity-30 p-2 rounded-lg\">Medical Teams: <span class=\"font-semibold\">${resources['medical-team']}</span></div>
+                <div class=\"bg-blue-800 bg-opacity-30 p-2 rounded-lg\">Rescue Teams: <span class=\"font-semibold\">${resources['rescue-team']}</span></div>
+            `;
+        }
+
+        // Function to contact agency
+        async function contactAgency(agencyId) {
+            const agencyCard = document.querySelector(`.agency-card[data-id=\"${agencyId}\"]`);
+            const agencyName = agencyCard?.dataset?.name || 'Unknown';
+            const agencyPhone = agencyCard?.dataset?.phone || 'Unknown';
+            await sendAgencyMail('contact', agencyName, agencyPhone);
+            const originalText = agencyCard.querySelector('.contact-btn').innerText;
+            agencyCard.querySelector('.contact-btn').innerHTML = '<span class=\"animate-pulse\">Contacting...</span>';
+            agencyCard.querySelector('.contact-btn').disabled = true;
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        agencyId: agencyId,
+                        message: 'Urgent: Requesting immediate assistance from ' + agencyName
+                    })
+                });
+                const data = await response.json();
+                if (data.status === 'success') {
+                    showNotification('success', `${data.message}`, 'Agency contacted successfully');
+                    document.getElementById('success-sound').play();
+                    agencyCard.querySelector('.contact-btn').classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                    agencyCard.querySelector('.contact-btn').classList.add('bg-blue-800', 'hover:bg-blue-900');
+                } else {
+                    showNotification('error', `Failed to contact ${agencyName}`, data.message);
+                    document.getElementById('emergency-sound').play();
+                }
+            } catch (error) {
+                console.error('Error contacting agency:', error);
+                showNotification('error', 'Communication Error', 'Failed to contact agency. Please try again.');
+                document.getElementById('emergency-sound').play();
+            } finally {
+                agencyCard.querySelector('.contact-btn').innerHTML = originalText;
+                agencyCard.querySelector('.contact-btn').disabled = false;
+            }
+        }
+
+        // Function to assign agency to emergency
+        async function assignToEmergency(agencyId) {
+            if (!activeEmergency) {
+                showNotification('warning', 'No Active Emergency', 'No active emergency to assign to. Please declare an emergency first.');
+                return;
+            }
+            const agencyCard = document.querySelector(`.agency-card[data-id=\"${agencyId}\"]`);
+            const agencyName = agencyCard?.dataset?.name || 'Unknown';
+            const agencyPhone = agencyCard?.dataset?.phone || 'Unknown';
+            await sendAgencyMail('assign', agencyName, agencyPhone);
+            const originalText = agencyCard.querySelector('.assign-btn').innerText;
+            agencyCard.querySelector('.assign-btn').innerHTML = '<span class=\"animate-pulse\">Assigning...</span>';
+            agencyCard.querySelector('.assign-btn').disabled = true;
+            try {
+                const response = await fetch('/api/incidents/assign', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        agencyId: agencyId,
+                        emergencyId: activeEmergency.id
+                    })
+                });
+                const data = await response.json();
+                if (data.status === 'success') {
+                    showNotification('success', `${agencyName} Assigned`, `${data.message}`);
+                    document.getElementById('success-sound').play();
+                    agencyCard.querySelector('.assign-btn').classList.remove('bg-green-600', 'hover:bg-green-700');
+                    agencyCard.querySelector('.assign-btn').classList.add('bg-green-800', 'hover:bg-green-900');
+                    agencyCard.querySelector('.assign-btn').textContent = 'Assigned';
+                    agencyCard.classList.add('border-green-500');
+                } else {
+                    showNotification('error', 'Assigned Successfully', data.message);
+                    document.getElementById('emergency-sound').play();
+                }
+            } catch (error) {
+                console.error('Error assigning agency:', error);
+                showNotification('error', 'Assignment Error', 'Failed to assign agency to emergency. Please try again.');
+                document.getElementById('emergency-sound').play();
+            } finally {
+                agencyCard.querySelector('.assign-btn').innerHTML = originalText;
+                agencyCard.querySelector('.assign-btn').disabled = false;
+            }
+        }
+
+        // Function to show notification toast
+        function showNotification(type, title, message) {
+            const container = document.getElementById('notification-container');
+            const toast = document.createElement('div');
+            
+            // Set toast class based on type
+            const bgColor = type === 'success' ? 'bg-green-800' : 
+                            type === 'error' ? 'bg-red-800' : 
+                            type === 'warning' ? 'bg-yellow-700' : 'bg-blue-800';
+            
+            // Create toast HTML
+            toast.className = `toast glass-card ${bgColor} bg-opacity-90 p-3 rounded-lg shadow-lg w-full`;
+            toast.innerHTML = `
+                <div class=\"flex justify-between items-start\">
+                    <div>
+                        <h4 class=\"font-semibold text-white\">${title}</h4>
+                        <p class=\"text-sm text-white opacity-90\">${message}</p>
+                    </div>
+                    <button onclick=\"this.parentElement.parentElement.remove()\" class=\"text-white opacity-70 hover:opacity-100\">
+                        <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5\" viewBox=\"0 0 20 20\" fill=\"currentColor\">
+                            <path fill-rule=\"evenodd\" d=\"M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z\" clip-rule=\"evenodd\" />
+                        </svg>
+                    </button>
+                </div>
+            `;
+            
+            // Add toast to container
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+            
+            // Auto-remove after delay
+            setTimeout(() => {
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 5000);
+        }
+
+        // Function to show broadcast modal
+        function showBroadcastModal() {
+            document.getElementById('broadcast-modal').classList.remove('hidden');
+        }
+
+        // Function to close broadcast modal
+        function closeBroadcastModal() {
+            document.getElementById('broadcast-modal').classList.add('hidden');
+        }
+
+        // Function to send broadcast
+        async function sendBroadcast() {
+            const alertType = document.getElementById('alert-type').value;
+            const message = document.getElementById('broadcast-message').value;
+            
+            if (!message) {
+                alert('Please enter a message for the alert');
+                return;
+            }
+            
+            // Show loading state
+            const sendButton = document.querySelector('#broadcast-modal button:last-child');
+            const originalText = sendButton.innerHTML;
+            sendButton.innerHTML = '<span class=\"animate-pulse\">Sending...</span>';
+            sendButton.disabled = true;
+            
+            try {
+                // Send data to PHP script
+                const formData = new FormData();
+                formData.append('alertType', alertType);
+                formData.append('message', message);
+                
+                const response = await fetch('/api/broadcast', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    // Show success message
+                    alert('Emergency alert has been broadcast successfully!');
+                    closeBroadcastModal();
+                    document.getElementById('broadcast-sound').play();
+                } else {
+                    // Show error message
+                    alert('Failed to send broadcast: ' + data.message);
+                    document.getElementById('emergency-sound').play();
+                }
+            } catch (error) {
+                console.error('Error sending broadcast:', error);
+                alert('An error occurred while sending the broadcast. Please try again.');
+                document.getElementById('emergency-sound').play();
+            } finally {
+                // Reset button state
+                sendButton.innerHTML = originalText;
+                sendButton.disabled = false;
+            }
+        }
+
+        // Function to show resource allocation
+        function showResourceAllocation() {
+            alert('Resource allocation functionality will be implemented in the next phase.');
+        }
+
+        // Function to show emergency history
+        function showEmergencyHistory() {
+            alert('Emergency history functionality will be implemented in the next phase.');
+        }
+
+        // Set up search functionality
+        document.getElementById('agency-search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const agencies = document.querySelectorAll('#agency-list .agency-card');
+            agencies.forEach(agency => {
+                const name = agency.querySelector('.font-semibold').textContent.toLowerCase();
+                const type = agency.querySelector('.text-blue-200').textContent.toLowerCase();
+                agency.style.display = name.includes(searchTerm) || type.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        // Load agencies when the page loads
+        loadAgencies();
+
+        // Refresh data every 30 seconds
+        setInterval(loadAgencies, 30000);
+
+        // Helper: Animated Mail Function
+        function showAnimatedMail(action, agencyName, agencyPhone) {
+            const existing = document.getElementById('mail-animation');
+            if (existing) existing.remove();
+
+            const mailDiv = document.createElement('div');
+            mailDiv.id = 'mail-animation';
+            mailDiv.className = 'fixed inset-0 flex items-center justify-center z-[9999]';
+            mailDiv.innerHTML = `
+                <div class=\"bg-white/90 rounded-2xl shadow-2xl p-8 flex flex-col items-center animate-bounce-in\">
+                    <svg class=\"w-20 h-20 text-blue-500 animate-bounce mb-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M16 12v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h8a2 2 0 012 2v4m0 0l4-4m-4 4l4 4\" /></svg>
+                    <div class=\"text-xl font-bold text-gray-800 mb-2\">Sending Mail...</div>
+                    <div class=\"text-gray-600 text-center mb-1\">${action === 'assign' ? 'Assigning' : 'Contacting'} <span class=\"font-semibold\">${agencyName}</span></div>
+                    <div class=\"text-gray-500 text-sm\">Phone: ${agencyPhone}</div>
+                </div>
+            `;
+            document.body.appendChild(mailDiv);
+            setTimeout(() => { mailDiv.classList.add('opacity-0'); setTimeout(()=>mailDiv.remove(), 800); }, 1800);
+        }
+
+        // Send Mail AJAX
+        async function sendAgencyMail(action, agencyName, agencyPhone) {
+            showAnimatedMail(action, agencyName, agencyPhone);
+            try {
+                const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `agency_name=${encodeURIComponent(agencyName)}&agency_phone=${encodeURIComponent(agencyPhone)}&action_type=${encodeURIComponent(action)}`
+                });
+                const data = await res.json();
+                if (data.status === 'success') {
+                    showNotification('success', 'Mail Sent', 'Notification email sent to admin.');
+                } else {
+                    showNotification('error', 'Mail Failed', data.message || 'Could not send mail.');
+                }
+            } catch (e) {
+                showNotification('error', 'Mail Failed', 'Could not send mail.');
+            }
+        }
+    </script>
+`;

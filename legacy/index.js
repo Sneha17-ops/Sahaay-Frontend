@@ -1,0 +1,167 @@
+export default `
+    <div class=\"min-h-screen flex flex-col\">
+        <!-- Top Navigation -->
+        <nav class=\"glass-effect py-4 px-6 flex justify-between items-center\">
+            <a href=\"landing.html\" class=\"flex items-center space-x-2\">
+                <div class=\"bg-blue-600 rounded-full p-2\">
+                    <i class=\"fas fa-hands-helping text-white text-xl\"></i>
+                </div>
+                <span class=\"text-2xl font-bold text-white\">RESCUE</span>
+            </a>
+            <div class=\"flex items-center space-x-8\">
+                <a href=\"landing.html\" class=\"text-gray-300 hover:text-white transition-colors\">Home</a>
+                <a href=\"landing.html#features\" class=\"text-gray-300 hover:text-white transition-colors\">Features</a>
+                <a href=\"landing.html#about\" class=\"text-gray-300 hover:text-white transition-colors\">About</a>
+                <a href=\"register.html\" class=\"text-gray-300 hover:text-white transition-colors\">Register</a>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <div class=\"flex-grow login-container relative\">
+            <div class=\"overlay absolute inset-0\"></div>
+            <div class=\"relative min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 z-10\">
+                <!-- Login Form -->
+                <div class=\"glass-effect w-full max-w-md space-y-8 p-10 rounded-xl shadow-2xl\">
+                    <div>
+                        <!-- Logo -->
+                        <div class=\"mx-auto h-20 w-20 flex items-center justify-center bg-gradient-to-r from-blue-600 to-blue-800 rounded-full\">
+                            <i class=\"fas fa-shield-alt text-white text-3xl\"></i>
+                        </div>
+                        <h2 class=\"mt-6 text-center text-3xl font-bold tracking-tight text-white\">
+                            Welcome Back
+                        </h2>
+                        <p class=\"mt-2 text-center text-sm text-gray-200\">
+                            Sign in to access your agency dashboard
+                        </p>
+                    </div>
+                    <form class=\"mt-8 space-y-6\" action=\"/api/auth/login\" method=\"POST\">
+                        <div class=\"space-y-4\">
+                            <div class=\"relative\">
+                                <label for=\"email\" class=\"block text-sm font-medium text-gray-200 mb-1\">Email address</label>
+                                <div class=\"relative\">
+                                    <i class=\"fas fa-envelope input-icon\"></i>
+                                    <input id=\"email\" name=\"email\" type=\"email\" required 
+                                        class=\"input-with-icon relative block w-full rounded-md border-0 py-3 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:z-10 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6 px-3\"
+                                        placeholder=\"agency@example.com\">
+                                </div>
+                            </div>
+                            <div class=\"relative\">
+                                <label for=\"password\" class=\"block text-sm font-medium text-gray-200 mb-1\">Password</label>
+                                <div class=\"relative\">
+                                    <i class=\"fas fa-lock input-icon\"></i>
+                                    <input id=\"password\" name=\"password\" type=\"password\" required
+                                        class=\"input-with-icon relative block w-full rounded-md border-0 py-3 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:z-10 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:text-sm sm:leading-6 px-3\"
+                                        placeholder=\"••••••••\">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class=\"flex items-center justify-between\">
+                            <div class=\"flex items-center\">
+                                <input id=\"remember-me\" name=\"remember_me\" type=\"checkbox\"
+                                    class=\"h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600\">
+                                <label for=\"remember-me\" class=\"ml-2 block text-sm text-gray-200\">Remember me</label>
+                            </div>
+
+                            <div class=\"text-sm\">
+                                <a href=\"#\" id=\"forgotPasswordLink\" class=\"font-medium text-blue-400 hover:text-blue-300\">Forgot password?</a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button type=\"submit\"
+                                class=\"btn-glow group relative flex w-full justify-center rounded-md bg-gradient-to-r from-blue-600 to-blue-800 px-3 py-3 text-sm font-semibold text-white hover:from-blue-700 hover:to-blue-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 transition-all\">
+                                <span class=\"absolute inset-y-0 left-0 flex items-center pl-3\">
+                                    <i class=\"fas fa-sign-in-alt text-blue-300 group-hover:text-blue-200\"></i>
+                                </span>
+                                Sign in
+                            </button>
+                        </div>
+                    </form>
+                    <div class=\"flex justify-center mt-2\">
+                        <button id=\"clearCredentialsBtn\" type=\"button\" class=\"text-xs text-red-400 hover:text-red-300 underline focus:outline-none\">Clear remembered credentials</button>
+                    </div>
+                    <div class=\"text-center\">
+                        <p class=\"text-sm text-gray-300 mb-2\">Don't have an account?</p>
+                        <a href=\"register.html\" class=\"font-medium text-blue-400 hover:text-blue-300 flex items-center justify-center\">
+                            <i class=\"fas fa-user-plus mr-2\"></i> Register your agency
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class=\"glass-effect py-4 px-6 text-center text-gray-300 text-sm\">
+            <p> 2025 RESCUE - Emergency Response Coordination System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add any JavaScript functionality here
+        document.addEventListener('DOMContentLoaded', function() {
+            // Highlight the current page in navigation
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href').split('/').pop();
+                if (linkPage === currentPage) {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-gray-300');
+                }
+            });
+
+            // On page load, check if credentials are stored
+            var storedEmail = localStorage.getItem('rememberedEmail');
+            var storedPassword = localStorage.getItem('rememberedPassword');
+            document.querySelector('input[name=\"remember_me\"]').checked = false; // Always start unchecked
+            if (storedEmail && storedPassword) {
+                document.querySelector('input[name=\"email\"]').value = storedEmail;
+                document.querySelector('input[name=\"password\"]').value = storedPassword;
+                // Do NOT auto-check the box
+            }
+        });
+
+        // On form submit, save or clear credentials based on \"Remember me\"
+        document.querySelector('form').addEventListener('submit', function() {
+            var email = document.querySelector('input[name=\"email\"]').value;
+            var password = document.querySelector('input[name=\"password\"]').value;
+            var remember = document.querySelector('input[name=\"remember_me\"]').checked;
+            if (remember) {
+                localStorage.setItem('rememberedEmail', email);
+                localStorage.setItem('rememberedPassword', password);
+            } else {
+                localStorage.removeItem('rememberedEmail');
+                localStorage.removeItem('rememberedPassword');
+            }
+        });
+
+        document.getElementById('forgotPasswordLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            var passkey = prompt(\"Enter the passkey to get your password:\");
+            if (passkey === \"12345\") {
+                // Send AJAX request to PHP to send the email
+                fetch('/api/auth/password-reset', { method: 'POST' })
+                .then(response => response.text())
+                .then(data => {
+                    alert(\"Password sent! Check your email.\");
+                })
+                .catch(() => {
+                    alert(\"Failed to send email. Try again later.\");
+                });
+            } else {
+                alert(\"Incorrect passkey!\");
+            }
+        });
+
+        document.getElementById('clearCredentialsBtn').addEventListener('click', function() {
+            localStorage.removeItem('rememberedEmail');
+            localStorage.removeItem('rememberedPassword');
+            document.querySelector('input[name=\"email\"]').value = '';
+            document.querySelector('input[name=\"password\"]').value = '';
+            document.querySelector('input[name=\"remember_me\"]').checked = false;
+            alert('Remembered credentials cleared!');
+        });
+    </script>
+`;

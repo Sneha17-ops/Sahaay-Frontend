@@ -1,0 +1,1063 @@
+export default `
+    <!-- Audio elements for status sounds -->
+    <div class=\"audio-container\">
+        <audio id=\"status-active-sound\" preload=\"auto\">
+            <source src=\"https://cdn.pixabay.com/download/audio/2021/08/04/audio_c518b4e807.mp3?filename=success-1-6297.mp3\" type=\"audio/mpeg\">
+        </audio>
+        <audio id=\"status-standby-sound\" preload=\"auto\">
+            <source src=\"https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8a410a9c5.mp3?filename=notification-sound-7062.mp3\" type=\"audio/mpeg\">
+        </audio>
+        <audio id=\"status-emergency-sound\" preload=\"auto\">
+            <source src=\"https://cdn.pixabay.com/download/audio/2021/08/04/audio_12b0c19487.mp3?filename=error-call-to-attention-129258.mp3\" type=\"audio/mpeg\">
+        </audio>
+        <audio id=\"status-offline-sound\" preload=\"auto\">
+            <source src=\"https://cdn.pixabay.com/download/audio/2022/03/15/audio_942422d4e3.mp3?filename=interface-124464.mp3\" type=\"audio/mpeg\">
+        </audio>
+        <audio id=\"status-maintenance-sound\" preload=\"auto\">
+            <source src=\"https://cdn.pixabay.com/download/audio/2022/01/18/audio_d1a8d6dc0f.mp3?filename=click-124467.mp3\" type=\"audio/mpeg\">
+        </audio>
+        <audio id=\"click-sound\" preload=\"auto\">
+            <source src=\"https://cdn.pixabay.com/download/audio/2022/03/10/audio_b6117b2189.mp3?filename=click-21156.mp3\" type=\"audio/mpeg\">
+        </audio>
+    </div>
+
+    <!-- Navigation -->
+    <nav class=\"nav-backdrop sticky top-0 z-50 shadow-lg\">
+        <div class=\"container mx-auto px-6 py-4\">
+            <div class=\"flex items-center justify-between\">
+                <div class=\"flex items-center\">
+                    <h1 class=\"text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-blue-200\">
+                        RESCUE
+                    </h1>
+                    <div class=\"ml-8 space-x-4\">
+                        <a href=\"agency-dashboard.html\" class=\"text-blue-400 font-semibold border-b-2 border-blue-400 pb-1\">Dashboard</a>
+                        <a href=\"agency-network.html\" class=\"text-gray-300 hover:text-blue-400 transition-colors\">Agency Network</a>
+                        <a href=\"emergency-coordination.html\" class=\"text-gray-300 hover:text-blue-400 transition-colors\">Emergency Coordination</a>
+                        <a href=\"profile.html\" class=\"text-gray-300 hover:text-blue-400 transition-colors\">Profile</a>
+                    </div>
+                </div>
+                <div class=\"flex items-center space-x-4\">
+                    <div class=\"flex items-center\">
+                        <span class=\"status-indicator status-active\"></span>
+                        <span class=\"text-sm font-medium\">Active</span>
+                    </div>
+                    <button onclick=\"updateStatus()\" class=\"bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-lg transition-colors\" title=\"Update Status\" aria-label=\"Update Status\">
+                        Update Status
+                    </button>
+                    <button onclick=\"declareEmergency()\" class=\"bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg transition-colors\" title=\"Declare Emergency\" aria-label=\"Declare Emergency\">
+                        Declare Emergency
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class=\"container mx-auto px-6 py-8\">
+        <!-- Quick Stats -->
+        <div class=\"grid grid-cols-1 md:grid-cols-3 gap-6 mb-8\">
+            <div class=\"glass-card p-6 rounded-xl\">
+                <div class=\"flex items-center justify-between\">
+                    <div>
+                        <h3 class=\"text-lg font-semibold text-blue-400\">Available Resources</h3>
+                        <p class=\"text-3xl font-bold mt-2\" id=\"resourceCount\">156</p>
+                        <p class=\"text-sm text-gray-400 mt-1\">Active equipment & personnel</p>
+                    </div>
+                    <div class=\"w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center\">
+                        <i class=\"fas fa-truck-medical text-blue-400 text-xl\"></i>
+                    </div>
+                </div>
+            </div>
+            <div class=\"glass-card p-6 rounded-xl\">
+                <div class=\"flex items-center justify-between\">
+                    <div>
+                        <h3 class=\"text-lg font-semibold text-green-400\">Response Time</h3>
+                        <p class=\"text-3xl font-bold mt-2\" id=\"responseTime\">4.5</p>
+                        <p class=\"text-sm text-gray-400 mt-1\">Minutes (average)</p>
+                    </div>
+                    <div class=\"w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center\">
+                        <i class=\"fas fa-clock text-green-400 text-xl\"></i>
+                    </div>
+                </div>
+            </div>
+            <div class=\"glass-card p-6 rounded-xl\">
+                <div class=\"flex items-center justify-between\">
+                    <div>
+                        <h3 class=\"text-lg font-semibold text-purple-400\">Active Missions</h3>
+                        <p class=\"text-3xl font-bold mt-2\" id=\"activeMissions\">3</p>
+                        <p class=\"text-sm text-gray-400 mt-1\">Ongoing operations</p>
+                    </div>
+                    <div class=\"w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center\">
+                        <i class=\"fas fa-tasks text-purple-400 text-xl\"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class=\"grid grid-cols-1 lg:grid-cols-3 gap-6\">
+            <!-- Agency Information -->
+            <div class=\"glass-card rounded-xl p-6\">
+                <div class=\"flex items-center justify-between mb-6\">
+                    <h2 class=\"text-xl font-semibold\">Agency Information</h2>
+                    <button onclick=\"editProfile()\" class=\"text-blue-400 hover:text-blue-300\" title=\"Edit Profile\" aria-label=\"Edit Profile\">
+                        <i class=\"fas fa-edit\"></i>
+                    </button>
+                </div>
+                <div class=\"space-y-4\">
+                    <div>
+                        <label class=\"text-sm text-gray-400\">Agency Name</label>
+                        <p class=\"text-lg font-semibold\" id=\"agencyName\">LPU Disaster Management</p>
+                    </div>
+                    <div>
+                        <label class=\"text-sm text-gray-400\">Type</label>
+                        <p class=\"text-lg font-semibold\" id=\"agencyType\">Agencies Management</p>
+                    </div>
+                    <div>
+                        <label class=\"text-sm text-gray-400\">Contact</label>
+                        <p class=\"text-lg font-semibold\" id=\"agencyContact\">6296441903</p>
+                    </div>
+                    <div>
+                        <label class=\"text-sm text-gray-400\">Location</label>
+                        <p class=\"text-lg font-semibold\" id=\"agencyLocation\">Phagwara Punjab</p>
+                    </div>
+                    <div>
+                        <label class=\"text-sm text-gray-400\">Headquarters</label>
+                        <p class=\"text-lg font-semibold\" id=\"agencyHeadquarters\">Phagwara, Punjab</p>
+                    </div>
+                    <div>
+                        <label class=\"text-sm text-gray-400\">Established</label>
+                        <p class=\"text-lg font-semibold\" id=\"agencyEstablished\">2020</p>
+                    </div>
+                    <div>
+                        <label class=\"text-sm text-gray-400\">Staff Count</label>
+                        <p class=\"text-lg font-semibold\" id=\"agencyStaffCount\">120</p>
+                    </div>
+                    <div>
+                        <label class=\"text-sm text-gray-400\">Email</label>
+                        <p class=\"text-lg font-semibold\" id=\"agencyEmail\">rescue@lpu.co.in</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource Management Section with Enhanced Animation -->
+            <div class=\"glass-card rounded-xl p-6 transform hover:scale-105 transition-all duration-300\">
+                <div class=\"flex items-center justify-between mb-6\">
+                    <h2 class=\"text-xl font-semibold\">Resource Management</h2>
+                    <div class=\"flex space-x-2\">
+                        <button onclick=\"refreshResources()\" class=\"text-blue-400 hover:text-blue-300 transition-all duration-300\" title=\"Refresh Resources\">
+                            <i class=\"fas fa-sync-alt animate-spin-hover\"></i>
+                        </button>
+                        <button onclick=\"window.location.href='resources.html'\" class=\"text-blue-400 hover:text-blue-300\" title=\"View All Resources\">
+                            <i class=\"fas fa-external-link-alt\"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class=\"grid grid-cols-1 gap-4\">
+                    <!-- Emergency Vehicles -->
+                    <div class=\"resource-card bg-gradient-to-r from-red-500/10 to-red-700/10 p-4 rounded-lg hover:from-red-500/20 hover:to-red-700/20\">
+                        <div class=\"flex items-center justify-between\">
+                            <div class=\"flex items-center\">
+                                <div class=\"p-2 rounded-full bg-gradient-to-r from-red-500 to-red-600\">
+                                    <i class=\"fas fa-ambulance text-white\"></i>
+                                </div>
+                                <div class=\"ml-4\">
+                                    <h3 class=\"font-medium\">Emergency Vehicles</h3>
+                                    <p class=\"text-sm text-gray-400\">Active fleet</p>
+                                </div>
+                            </div>
+                            <span class=\"text-2xl font-bold text-red-400\" id=\"vehicleCount\">12</span>
+                        </div>
+                        <div class=\"mt-4\">
+                            <div class=\"h-2 bg-gray-700 rounded-full overflow-hidden\">
+                                <div class=\"h-full bg-gradient-to-r from-red-500 to-red-600 rounded-full animate-pulse-slow\" style=\"width: 75%\"></div>
+                            </div>
+                            <p class=\"text-sm text-gray-400 mt-2\">75% Operational</p>
+                        </div>
+                    </div>
+
+                    <!-- Medical Teams -->
+                    <div class=\"resource-card bg-gradient-to-r from-blue-500/10 to-blue-700/10 p-4 rounded-lg hover:from-blue-500/20 hover:to-blue-700/20\">
+                        <div class=\"flex items-center justify-between\">
+                            <div class=\"flex items-center\">
+                                <div class=\"p-2 rounded-full bg-gradient-to-r from-blue-500 to-blue-600\">
+                                    <i class=\"fas fa-user-md text-white\"></i>
+                                </div>
+                                <div class=\"ml-4\">
+                                    <h3 class=\"font-medium\">Medical Teams</h3>
+                                    <p class=\"text-sm text-gray-400\">Available teams</p>
+                                </div>
+                            </div>
+                            <span class=\"text-2xl font-bold text-blue-400\" id=\"teamCount\">8</span>
+                        </div>
+                        <div class=\"mt-4\">
+                            <div class=\"h-2 bg-gray-700 rounded-full overflow-hidden\">
+                                <div class=\"h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-full animate-pulse-slow\" style=\"width: 60%\"></div>
+                            </div>
+                            <p class=\"text-sm text-gray-400 mt-2\">60% Available</p>
+                        </div>
+                    </div>
+
+                    <!-- Aerial Units -->
+                    <div class=\"resource-card bg-gradient-to-r from-purple-500/10 to-purple-700/10 p-4 rounded-lg hover:from-purple-500/20 hover:to-purple-700/20\">
+                        <div class=\"flex items-center justify-between\">
+                            <div class=\"flex items-center\">
+                                <div class=\"p-2 rounded-full bg-gradient-to-r from-purple-500 to-purple-600\">
+                                    <i class=\"fas fa-helicopter text-white\"></i>
+                                </div>
+                                <div class=\"ml-4\">
+                                    <h3 class=\"font-medium\">Aerial Units</h3>
+                                    <p class=\"text-sm text-gray-400\">Ready for dispatch</p>
+                                </div>
+                            </div>
+                            <span class=\"text-2xl font-bold text-purple-400\" id=\"aerialCount\">2</span>
+                        </div>
+                        <div class=\"mt-4\">
+                            <div class=\"h-2 bg-gray-700 rounded-full overflow-hidden\">
+                                <div class=\"h-full bg-gradient-to-r from-purple-500 to-purple-600 rounded-full animate-pulse-slow\" style=\"width: 40%\"></div>
+                            </div>
+                            <p class=\"text-sm text-gray-400 mt-2\">40% Ready</p>
+                        </div>
+                    </div>
+
+                    <button onclick=\"window.location.href='resources.html'\" class=\"w-full mt-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-3 rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 shadow-lg hover:shadow-xl flex items-center justify-center space-x-2\">
+                        <i class=\"fas fa-cog animate-spin-slow\"></i>
+                        <span>Manage Resources</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class=\"glass-card rounded-xl p-6\">
+                <div class=\"flex items-center justify-between mb-6\">
+                    <h2 class=\"text-xl font-semibold\">Recent Activity</h2>
+                    <button onclick=\"refreshActivities()\" class=\"text-blue-400 hover:text-blue-300 transition-all duration-300\" title=\"Refresh Activities\">
+                        <i class=\"fas fa-sync-alt\"></i>
+                    </button>
+                </div>
+                <div id=\"activities-container\" class=\"space-y-4\">
+                    <!-- Activities will be loaded dynamically -->
+                    <div class=\"flex justify-center items-center py-4\">
+                        <div class=\"animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500\"></div>
+                        <span class=\"ml-2 text-gray-400\">Loading activities...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Sections -->
+    <div class=\"container mx-auto px-6 pb-12 space-y-6\">
+        <!-- Performance Metrics -->
+        <div class=\"glass-card rounded-xl p-6\">
+            <h2 class=\"text-xl font-semibold mb-4\">Performance Metrics</h2>
+            <div class=\"grid grid-cols-1 md:grid-cols-3 gap-6\">
+                <div class=\"p-4 rounded-lg bg-blue-500/10 transform transition-all duration-500 hover:scale-105 hover:bg-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 cursor-pointer\" onclick=\"animateMetrics(this)\">
+                    <h3 class=\"text-sm font-medium text-blue-400 mb-2\">Response Time Trend</h3>
+                    <div class=\"progress-bar\">
+                        <div class=\"progress-fill progress-85 animate-pulse-slow\"></div>
+                    </div>
+                    <p class=\"text-sm mt-2\">15% faster than last month</p>
+                </div>
+                <div class=\"p-4 rounded-lg bg-green-500/10 transform transition-all duration-500 hover:scale-105 hover:bg-green-500/20 hover:shadow-lg hover:shadow-green-500/30 cursor-pointer\" onclick=\"animateMetrics(this)\">
+                    <h3 class=\"text-sm font-medium text-green-400 mb-2\">Resource Utilization</h3>
+                    <div class=\"progress-bar\">
+                        <div class=\"progress-fill progress-70 animate-pulse-slow\"></div>
+                    </div>
+                    <p class=\"text-sm mt-2\">70% resources actively deployed</p>
+                </div>
+                <div class=\"p-4 rounded-lg bg-purple-500/10 transform transition-all duration-500 hover:scale-105 hover:bg-purple-500/20 hover:shadow-lg hover:shadow-purple-500/30 cursor-pointer\" onclick=\"animateMetrics(this)\">
+                    <h3 class=\"text-sm font-medium text-purple-400 mb-2\">Mission Success Rate</h3>
+                    <div class=\"progress-bar\">
+                        <div class=\"progress-fill progress-95 animate-pulse-slow\"></div>
+                    </div>
+                    <p class=\"text-sm mt-2\">95% successful missions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Training & Certifications -->
+        <div class=\"glass-card rounded-xl p-6\">
+            <div class=\"flex items-center justify-between mb-4\">
+                <h2 class=\"text-xl font-semibold\">Training & Certifications</h2>
+                <button onclick=\"viewAllTraining()\" class=\"text-blue-400 hover:text-blue-300\" title=\"View All Training\">
+                    View All
+                </button>
+            </div>
+            <div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4\">
+                <div class=\"bg-gray-800 bg-opacity-50 p-4 rounded-lg transform transition-all duration-500 hover:scale-105 hover:shadow-lg hover:shadow-yellow-500/20 cursor-pointer\" onclick=\"viewAllTraining()\">
+                    <div class=\"flex items-center mb-2\">
+                        <i class=\"fas fa-certificate text-yellow-500 mr-2 animate-pulse\"></i>
+                        <h3 class=\"font-medium\">Emergency Response</h3>
+                    </div>
+                    <p class=\"text-sm text-gray-400\">12 team members certified</p>
+                    <div class=\"mt-2 progress-bar\">
+                        <div class=\"progress-fill progress-80 animate-pulse-slow\"></div>
+                    </div>
+                </div>
+                <div class=\"bg-gray-800 bg-opacity-50 p-4 rounded-lg transform transition-all duration-500 hover:scale-105 hover:shadow-lg hover:shadow-red-500/20 cursor-pointer\" onclick=\"viewAllTraining()\">
+                    <div class=\"flex items-center mb-2\">
+                        <i class=\"fas fa-heartbeat text-red-500 mr-2 animate-pulse\"></i>
+                        <h3 class=\"font-medium\">First Aid Advanced</h3>
+                    </div>
+                    <p class=\"text-sm text-gray-400\">8 team members certified</p>
+                    <div class=\"mt-2 progress-bar\">
+                        <div class=\"progress-fill progress-60 animate-pulse-slow\"></div>
+                    </div>
+                </div>
+                <div class=\"bg-gray-800 bg-opacity-50 p-4 rounded-lg transform transition-all duration-500 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 cursor-pointer\" onclick=\"viewAllTraining()\">
+                    <div class=\"flex items-center mb-2\">
+                        <i class=\"fas fa-helicopter text-blue-500 mr-2 animate-pulse\"></i>
+                        <h3 class=\"font-medium\">Aerial Operations</h3>
+                    </div>
+                    <p class=\"text-sm text-gray-400\">4 team members certified</p>
+                    <div class=\"mt-2 progress-bar\">
+                        <div class=\"progress-fill progress-40 animate-pulse-slow\"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weather Alerts -->
+        <div class=\"glass-card rounded-xl p-6\">
+            <h2 class=\"text-xl font-semibold mb-4\">Weather Alerts</h2>
+            <div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4\">
+                <div class=\"weather-alert warning p-4 rounded-lg\">
+                    <div class=\"flex items-center justify-between\">
+                        <div class=\"flex items-center\">
+                            <i class=\"fas fa-cloud-rain text-yellow-500 mr-2\"></i>
+                            <span>Heavy Rainfall</span>
+                        </div>
+                        <span class=\"text-sm\">Next 24h</span>
+                    </div>
+                    <p class=\"text-sm mt-2\">Northern Sector</p>
+                </div>
+                <div class=\"weather-alert danger p-4 rounded-lg\">
+                    <div class=\"flex items-center justify-between\">
+                        <div class=\"flex items-center\">
+                            <i class=\"fas fa-temperature-high text-red-500 mr-2\"></i>
+                            <span>Heat Wave</span>
+                        </div>
+                        <span class=\"text-sm\">3 Days</span>
+                    </div>
+                    <p class=\"text-sm mt-2\">Southern Region</p>
+                </div>
+                <div class=\"weather-alert warning p-4 rounded-lg\">
+                    <div class=\"flex items-center justify-between\">
+                        <div class=\"flex items-center\">
+                            <i class=\"fas fa-snowflake text-blue-400 mr-2\"></i>
+                            <span>Heavy Snowfall</span>
+                        </div>
+                        <span class=\"text-sm\">2 Days</span>
+                    </div>
+                    <p class=\"text-sm mt-2\">Eastern Mountains</p>
+                </div>
+                <div class=\"weather-alert danger p-4 rounded-lg\">
+                    <div class=\"flex items-center justify-between\">
+                        <div class=\"flex items-center\">
+                            <i class=\"fas fa-house-damage text-orange-500 mr-2\"></i>
+                            <span>Earthquake</span>
+                        </div>
+                        <span class=\"text-sm\">Recent</span>
+                    </div>
+                    <p class=\"text-sm mt-2\">Western Coast</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load agency information
+        async function loadAgencyInfo() {
+            try {
+                const response = await fetch('/api/agencies/current');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    document.getElementById('agencyName').textContent = data.agency.name;
+                    document.getElementById('agencyType').textContent = data.agency.type;
+                    document.getElementById('agencyContact').textContent = data.agency.contact;
+                    document.getElementById('agencyLocation').textContent = data.agency.location;
+                    
+                    // Set values for new fields if they exist in the data
+                    if (data.agency.headquarters) {
+                        document.getElementById('agencyHeadquarters').textContent = data.agency.headquarters;
+                    }
+                    if (data.agency.established) {
+                        document.getElementById('agencyEstablished').textContent = data.agency.established;
+                    }
+                    if (data.agency.staffCount) {
+                        document.getElementById('agencyStaffCount').textContent = data.agency.staffCount;
+                    }
+                    if (data.agency.email) {
+                        document.getElementById('agencyEmail').textContent = data.agency.email;
+                    }
+                } else {
+                    console.error('Failed to load agency info:', data.message);
+                }
+            } catch (error) {
+                console.error('Error loading agency info:', error);
+            }
+        }
+
+        // Function to update agency status
+        async function updateStatus() {
+            const statuses = ['active', 'standby', 'emergency', 'offline', 'maintenance'];
+            const statusLabels = ['Active', 'Standby', 'Emergency', 'Offline', 'Maintenance'];
+            const statusColors = {
+                'active': 'bg-green-500',
+                'standby': 'bg-yellow-500',
+                'emergency': 'bg-red-500',
+                'offline': 'bg-gray-500',
+                'maintenance': 'bg-blue-500'
+            };
+            
+            // Get current status
+            const currentStatusText = document.querySelector('.status-indicator + span');
+            let currentStatus = currentStatusText ? currentStatusText.textContent.toLowerCase() : 'active';
+            
+            // Create custom dialog
+            const dialog = document.createElement('div');
+            dialog.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            dialog.innerHTML = `
+                <div class=\"glass-card p-6 w-full max-w-md\">
+                    <h2 class=\"text-xl font-semibold mb-4\">Update Agency Status</h2>
+                    <div class=\"grid grid-cols-1 gap-3 mb-4\">
+                        ${statuses.map((status, index) => `
+                            <div class=\"status-option flex items-center p-3 rounded-lg cursor-pointer transition-all ${status === currentStatus ? 'selected-status' : ''}\">
+                                <div class=\"flex-shrink-0 mr-3\">
+                                    <span class=\"inline-block w-4 h-4 rounded-full ${statusColors[status]}\"></span>
+                                </div>
+                                <div class=\"flex-grow\">
+                                    <span class=\"font-medium\">${statusLabels[index]}</span>
+                                </div>
+                                <div>
+                                    <input type=\"radio\" name=\"status\" value=\"${status}\" class=\"form-radio h-5 w-5\" ${status === currentStatus ? 'checked' : ''}>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class=\"mb-4\">
+                        <label class=\"block text-sm font-medium mb-1\">Notes (optional)</label>
+                        <textarea id=\"status-notes\" rows=\"2\" 
+                                class=\"w-full rounded-lg bg-blue-800 bg-opacity-50 border-blue-600 text-white px-3 py-2\"
+                                placeholder=\"Add notes about this status change...\"></textarea>
+                    </div>
+                    <div class=\"flex justify-end space-x-3\">
+                        <button id=\"cancel-status\" class=\"px-4 py-2 rounded-lg bg-blue-800 bg-opacity-50 hover:bg-opacity-70 transition-all\">
+                            Cancel
+                        </button>
+                        <button id=\"update-status\" class=\"px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-600 transition-all\">
+                            Update Status
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(dialog);
+            
+            // Add custom styles for status options
+            const styleElement = document.createElement('style');
+            styleElement.textContent = `
+                .status-option {
+                    background-color: rgba(15, 23, 42, 0.7);
+                    border: 1px solid transparent;
+                    transition: all 0.3s ease;
+                    margin-bottom: 8px;
+                    border-radius: 8px;
+                }
+                
+                .status-option:hover {
+                    background-color: rgba(30, 58, 138, 0.3);
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                }
+                
+                .status-option.selected-status {
+                    background-color: rgba(30, 58, 138, 0.5);
+                    border: 1px solid #3b82f6;
+                    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+                }
+            `;
+            document.head.appendChild(styleElement);
+            
+            // Add event listeners to status options for easier selection
+            dialog.querySelectorAll('.status-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    // Play click sound
+                    const audio = new Audio('https://cdn.pixabay.com/download/audio/2022/03/10/audio_b6117b2189.mp3?filename=click-21156.mp3');
+                    audio.volume = 0.5;
+                    audio.play().catch(e => console.error('Error playing click sound:', e));
+                    
+                    // Find the radio input within this option and check it
+                    const radio = option.querySelector('input[type=\"radio\"]');
+                    radio.checked = true;
+                    
+                    // Update visual selection - first remove all selection styling
+                    dialog.querySelectorAll('.status-option').forEach(opt => {
+                        opt.classList.remove('selected-status');
+                        // Force a repaint to avoid any transition issues
+                        void opt.offsetWidth;
+                    });
+                    
+                    // Add selection styling to the clicked option only
+                    option.classList.add('selected-status');
+                });
+            });
+            
+            // Add event listeners for buttons
+            dialog.querySelector('#cancel-status').addEventListener('click', () => {
+                dialog.remove();
+            });
+            
+            dialog.querySelector('#update-status').addEventListener('click', async () => {
+                const selectedStatus = dialog.querySelector('input[name=\"status\"]:checked').value;
+                const notes = dialog.querySelector('#status-notes').value;
+                
+                try {
+                    // Show loading state
+                    const updateButton = dialog.querySelector('#update-status');
+                    const originalText = updateButton.innerHTML;
+                    updateButton.innerHTML = '<span class=\"animate-pulse\">Updating...</span>';
+                    updateButton.disabled = true;
+                    
+                    // Send update to server
+                    const response = await fetch(`/api/agencies/current/status?status=${selectedStatus}&notes=${encodeURIComponent(notes)}`, {
+                        method: 'GET'
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        // Update UI
+                        const statusIndicator = document.querySelector('.status-indicator');
+                        const statusText = document.querySelector('.status-indicator + span');
+                        
+                        if (statusIndicator && statusText) {
+                            // Remove all status classes
+                            statusIndicator.classList.remove('status-active', 'status-standby', 'status-emergency', 'status-offline', 'status-maintenance');
+                            // Add new status class
+                            statusIndicator.classList.add(`status-${selectedStatus}`);
+                            // Update text
+                            statusText.textContent = statusLabels[statuses.indexOf(selectedStatus)];
+                        }
+                        
+                        // Apply color effect to the screen based on status
+                        const effectDuration = applyStatusColorEffect(selectedStatus);
+                        
+                        // Play sound effect for status update
+                        playStatusSound(selectedStatus);
+                        
+                        // Show notification banner
+                        setTimeout(() => {
+                            showStatusNotification(selectedStatus, statusLabels[statuses.indexOf(selectedStatus)], notes);
+                        }, effectDuration);
+                        
+                        // Close dialog
+                        dialog.remove();
+                    } else {
+                        alert('Failed to update status: ' + (data.error || 'Unknown error'));
+                        updateButton.innerHTML = originalText;
+                        updateButton.disabled = false;
+                    }
+                } catch (error) {
+                    console.error('Error updating status:', error);
+                    alert('Failed to update status. Please try again.');
+                    const updateButton = dialog.querySelector('#update-status');
+                    updateButton.innerHTML = 'Update Status';
+                    updateButton.disabled = false;
+                }
+            });
+            
+            // Close dialog on click outside
+            dialog.addEventListener('click', (event) => {
+                if (event.target === dialog) {
+                    dialog.remove();
+                }
+            });
+        }
+        
+        // Function to apply color effect based on status
+        function applyStatusColorEffect(status) {
+            // Remove any existing status effect
+            document.body.classList.remove(
+                'status-effect-active',
+                'status-effect-standby',
+                'status-effect-emergency',
+                'status-effect-offline',
+                'status-effect-maintenance'
+            );
+            
+            // Create flash effect that lasts longer
+            const flash = document.createElement('div');
+            flash.className = `status-flash status-flash-${status}`;
+            document.body.appendChild(flash);
+            
+            // Create multiple flashes for a toggling effect
+            let flashCount = 0;
+            const maxFlashes = 3;
+            const flashInterval = setInterval(() => {
+                flashCount++;
+                if (flashCount >= maxFlashes) {
+                    clearInterval(flashInterval);
+                    // Remove the last flash
+                    setTimeout(() => {
+                        flash.remove();
+                    }, 1000);
+                    return;
+                }
+                
+                // Toggle visibility for flashing effect
+                flash.style.opacity = flash.style.opacity === '0.3' ? '0' : '0.3';
+            }, 500); // Toggle every 500ms
+            
+            // Return the total duration of the effect
+            return (maxFlashes * 500) + 1000; // Total toggle time + final fade
+        }
+        
+        // Function to play status sound
+        function playStatusSound(status) {
+            // Create audio element dynamically to ensure it plays
+            const audio = new Audio();
+            
+            switch(status) {
+                case 'active':
+                    audio.src = 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_c518b4e807.mp3?filename=success-1-6297.mp3';
+                    break;
+                case 'standby':
+                    audio.src = 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8a410a9c5.mp3?filename=notification-sound-7062.mp3';
+                    break;
+                case 'emergency':
+                    audio.src = 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_12b0c19487.mp3?filename=error-call-to-attention-129258.mp3';
+                    break;
+                case 'offline':
+                    audio.src = 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_942422d4e3.mp3?filename=interface-124464.mp3';
+                    break;
+                case 'maintenance':
+                    audio.src = 'https://cdn.pixabay.com/download/audio/2022/01/18/audio_d1a8d6dc0f.mp3?filename=click-124467.mp3';
+                    break;
+                default:
+                    audio.src = 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_b6117b2189.mp3?filename=click-21156.mp3';
+            }
+            
+            // Set volume and play
+            audio.volume = 0.7;
+            audio.play().catch(e => console.error('Error playing sound:', e));
+        }
+        
+        // Function to show status notification
+        function showStatusNotification(status, statusLabel, notes) {
+            const statusColors = {
+                'active': 'bg-green-600',
+                'standby': 'bg-yellow-600',
+                'emergency': 'bg-red-600',
+                'offline': 'bg-gray-600',
+                'maintenance': 'bg-blue-600'
+            };
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `fixed top-0 left-0 w-full ${statusColors[status]} text-white text-center py-3 z-50 shadow-lg`;
+            notification.innerHTML = `
+                <div class=\"flex items-center justify-center\">
+                    <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6 mr-2\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M13 16h-1v-4h-1m1-4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z\" />
+                    </svg>
+                    <span class=\"font-medium\">Status updated to ${statusLabel} - All connected agencies have been notified</span>
+                </div>
+            `;
+            document.body.prepend(notification);
+            
+            // Also show an alert with the same message
+            let alertMessage = `Status updated to ${statusLabel} - All connected agencies have been notified`;
+            if (notes && notes.trim() !== '') {
+                alertMessage += `\n\nNotes: ${notes}`;
+            }
+            
+            setTimeout(() => {
+                alert(alertMessage);
+            }, 1000);
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                notification.classList.add('fade-out');
+                setTimeout(() => {
+                    notification.remove();
+                }, 500);
+            }, 5000);
+        }
+        
+        // Function to declare emergency
+        async function declareEmergency() {
+            const confirmed = confirm('⚠️ EMERGENCY DECLARATION PROTOCOL ⚠️\n\nYou are about to initiate a critical emergency response sequence that will:\n\n• Activate the nationwide emergency alert system\n• Dispatch immediate SOS to all connected rescue agencies\n• Mobilize first responders to your location\n• Send real-time updates to emergency coordination centers\n\nConfirm only if this is a genuine emergency situation requiring immediate response.');
+            if (confirmed) {
+                // Get emergency details from the page
+                const agencyName = document.getElementById('agencyName').textContent;
+                const agencyLocation = document.getElementById('agencyLocation').textContent;
+                
+                // Toggle emergency mode UI
+                document.body.classList.toggle('emergency-mode');
+                startEmergencyFlash();
+                
+                try {
+                    // Show loading state
+                    const emergencyButton = document.querySelector('button[onclick=\"declareEmergency()\"]');
+                    const originalText = emergencyButton.innerHTML;
+                    emergencyButton.innerHTML = '<span class=\"animate-pulse\">Sending SOS...</span>';
+                    emergencyButton.disabled = true;
+                    
+                    // Send emergency declaration to server
+                    const response = await fetch('/api/emergencies?type=emergency&description=' + 
+                        encodeURIComponent('SOS Emergency declared by ' + agencyName) + 
+                        '&location=' + encodeURIComponent(agencyLocation || 'Unknown Location') + 
+                        '&severity=critical', {
+                        method: 'GET'
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        // Add emergency notification to the page
+                        const notification = document.createElement('div');
+                        notification.className = 'fixed top-0 left-0 w-full bg-red-600 text-white text-center py-2 z-50 emergency-notification';
+                        notification.innerHTML = `
+                            <div class=\"flex items-center justify-center\">
+                                <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6 mr-2 animate-pulse\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                                    <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M13 16h-1v-4h-1m1-4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z\" />
+                                </svg>
+                                <span>EMERGENCY MODE ACTIVE - SOS SENT</span>
+                                <button onclick=\"toggleEmergencyMode()\" class=\"ml-4 bg-white text-red-600 px-2 py-1 rounded text-sm\">Toggle Emergency Mode</button>
+                            </div>
+                        `;
+                        document.body.prepend(notification);
+                        
+                        // Reset button
+                        emergencyButton.innerHTML = originalText;
+                        emergencyButton.disabled = false;
+                        
+                        // Show success message
+                        if (data.email_sent) {
+                            alert('SOS Emergency declared! Email notification sent successfully.');
+                        } else {
+                            alert('SOS Emergency declared! However, there was an issue sending the email notification.');
+                        }
+                    } else {
+                        // Reset emergency mode if failed
+                        document.body.classList.remove('emergency-mode');
+                        stopEmergencyFlash();
+                        
+                        // Reset button
+                        emergencyButton.innerHTML = originalText;
+                        emergencyButton.disabled = false;
+                        
+                        // Show error message
+                        alert('Failed to declare emergency: ' + (data.error || 'Unknown error'));
+                    }
+                } catch (error) {
+                    console.error('Error declaring emergency:', error);
+                    
+                    // Reset emergency mode if failed
+                    document.body.classList.remove('emergency-mode');
+                    stopEmergencyFlash();
+                    
+                    // Reset button state
+                    const emergencyButton = document.querySelector('button[onclick=\"declareEmergency()\"]');
+                    emergencyButton.innerHTML = 'Declare Emergency';
+                    emergencyButton.disabled = false;
+                    
+                    alert('Failed to declare emergency. Please try again.');
+                }
+            }
+        }
+
+        // Function to edit profile
+        function editProfile() {
+            window.location.href = 'profile.html';
+        }
+
+        // Function to manage resources
+        async function manageResources() {
+            try {
+                const response = await fetch('/api/agencies/current');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const resources = data.data.resources;
+                    // Redirect to resource management page with current resources
+                    window.location.href = `resource-management.html?resources=${encodeURIComponent(JSON.stringify(resources))}`;
+                }
+            } catch (error) {
+                console.error('Error loading resources:', error);
+                alert('Failed to load resources');
+            }
+        }
+
+        // Function to view all training
+        function viewAllTraining() {
+            window.open('https://nidm.gov.in/online.asp', '_blank');
+        }
+
+        // Load weather alerts
+        async function loadWeatherAlerts() {
+            try {
+                const response = await fetch('/api/weather/alerts');
+                const data = await response.json();
+                // Update weather alerts UI
+                if (data.success) {
+                    // Implementation here
+                }
+            } catch (error) {
+                console.error('Error loading weather alerts:', error);
+            }
+        }
+
+        // Initialize weather alerts
+        loadWeatherAlerts();
+        
+        // Load activities
+        loadActivities();
+
+        // Load initial data
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAgencyInfo();
+            
+            // Add ARIA labels and titles to buttons for accessibility
+            document.querySelectorAll('button').forEach(button => {
+                if (!button.getAttribute('title')) {
+                    const text = button.textContent.trim();
+                    if (text) {
+                        button.setAttribute('title', text);
+                        button.setAttribute('aria-label', text);
+                    }
+                }
+            });
+        });
+
+        // Simulated real-time updates
+        setInterval(() => {
+            loadAgencyInfo(); // Refresh agency info periodically
+        }, 30000); // Every 30 seconds
+
+        // Function to refresh resources
+        async function refreshResources() {
+            try {
+                const response = await fetch('/api/agencies/current');
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Update resource counts with animation
+                    animateCount('vehicleCount', data.data.resources.emergency_vehicles || 0);
+                    animateCount('teamCount', data.data.resources.medical_teams || 0);
+                    animateCount('aerialCount', data.data.resources.aerial_units || 0);
+                }
+            } catch (error) {
+                console.error('Error refreshing resources:', error);
+            }
+        }
+
+        // Animate count up
+        function animateCount(elementId, target) {
+            const element = document.getElementById(elementId);
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    clearInterval(timer);
+                    current = target;
+                }
+                element.textContent = current.toFixed(1);
+            }, 20);
+        }
+        
+        // Animate metrics when clicked
+        function animateMetrics(element) {
+            // Add flash animation
+            element.classList.add('animate-flash');
+            
+            // Animate progress bar
+            const progressBar = element.querySelector('.progress-fill');
+            progressBar.classList.add('animate-progress');
+            
+            // Remove animations after they complete
+            setTimeout(() => {
+                element.classList.remove('animate-flash');
+                progressBar.classList.remove('animate-progress');
+            }, 1000);
+        }
+        
+        // Load activities from backend
+        async function loadActivities() {
+            try {
+                const response = await fetch('/api/activities');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const activitiesContainer = document.getElementById('activities-container');
+                    activitiesContainer.innerHTML = '';
+                    
+                    data.activities.forEach(activity => {
+                        const activityElement = document.createElement('div');
+                        activityElement.className = 'flex items-start space-x-3 transform transition-all duration-300 hover:translate-x-2';
+                        
+                        activityElement.innerHTML = `
+                            <div class=\"w-8 h-8 rounded-full ${activity.bg_color} flex items-center justify-center flex-shrink-0\">
+                                <i class=\"fas ${activity.icon} ${activity.icon_color}\"></i>
+                            </div>
+                            <div>
+                                <p class=\"font-medium\">${activity.title}</p>
+                                <p class=\"text-sm text-gray-400\">${activity.description}</p>
+                                <p class=\"text-xs text-gray-500 mt-1\">${activity.time_ago}</p>
+                            </div>
+                        `;
+                        
+                        activitiesContainer.appendChild(activityElement);
+                    });
+                } else {
+                    console.error('Failed to load activities:', data.message);
+                }
+            } catch (error) {
+                console.error('Error loading activities:', error);
+            }
+        }
+        
+        // Refresh activities
+        function refreshActivities() {
+            loadActivities();
+        }
+        
+        // Emergency mode functions
+        let emergencyFlashInterval = null;
+        
+        function startEmergencyFlash() {
+            // Only start if not already running
+            if (emergencyFlashInterval === null) {
+                // Add the emergency class to body for the red overlay effect
+                document.body.classList.add('emergency-mode');
+                
+                // Add emergency stop button if it doesn't exist
+                if (!document.querySelector('.emergency-stop-btn')) {
+                    const stopButton = document.createElement('button');
+                    stopButton.className = 'emergency-stop-btn';
+                    stopButton.innerHTML = `
+                        <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6 mb-1\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 0118.364 5.636z\" />
+                        </svg>
+                        STOP<br>EMERGENCY
+                    `;
+                    stopButton.addEventListener('click', stopEmergencyFlash);
+                    document.body.appendChild(stopButton);
+                }
+                
+                // Create audio context for alarm sound (if needed)
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Play emergency sound
+                function playEmergencyBeep() {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    // Use a more urgent sound pattern
+                    oscillator.type = 'square'; // More harsh sound
+                    oscillator.frequency.value = 880; // Higher pitch
+                    gainNode.gain.value = 0.15; // Slightly louder
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.start();
+                    
+                    // Short beep
+                    setTimeout(() => {
+                        oscillator.stop();
+                    }, 250);
+                    
+                    // Double beep effect
+                    setTimeout(() => {
+                        const oscillator2 = audioContext.createOscillator();
+                        oscillator2.type = 'square';
+                        oscillator2.frequency.value = 660; // Lower second beep
+                        oscillator2.connect(gainNode);
+                        oscillator2.start();
+                        setTimeout(() => {
+                            oscillator2.stop();
+                        }, 250);
+                    }, 350);
+                }
+                
+                // Play initial beep
+                playEmergencyBeep();
+                
+                // Set interval for repeated beeps (every 4 seconds)
+                emergencyFlashInterval = setInterval(() => {
+                    playEmergencyBeep();
+                }, 4000);
+            }
+        }
+        
+        function stopEmergencyFlash() {
+            // Clear the interval if it exists
+            if (emergencyFlashInterval !== null) {
+                clearInterval(emergencyFlashInterval);
+                emergencyFlashInterval = null;
+            }
+            
+            // Remove emergency class
+            document.body.classList.remove('emergency-mode');
+            
+            // Remove emergency notification if it exists
+            const notification = document.querySelector('.emergency-notification');
+            if (notification) {
+                notification.remove();
+            }
+            
+            // Remove emergency stop button if it exists
+            const stopButton = document.querySelector('.emergency-stop-btn');
+            if (stopButton) {
+                stopButton.remove();
+            }
+            
+            // Show confirmation message
+            const confirmationMessage = document.createElement('div');
+            confirmationMessage.className = 'fixed top-0 left-0 w-full bg-green-600 text-white text-center py-2 z-50';
+            confirmationMessage.innerHTML = `
+                <div class=\"flex items-center justify-center\">
+                    <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6 mr-2\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 13l4 4L19 7\" />
+                    </svg>
+                    <span>Emergency mode deactivated</span>
+                </div>
+            `;
+            document.body.prepend(confirmationMessage);
+            
+            // Remove confirmation after 3 seconds
+            setTimeout(() => {
+                confirmationMessage.remove();
+            }, 3000);
+        }
+        
+        function toggleEmergencyMode() {
+            if (document.body.classList.contains('emergency-mode')) {
+                stopEmergencyFlash();
+            } else {
+                startEmergencyFlash();
+                
+                // Add emergency notification if it doesn't exist
+                if (!document.querySelector('.emergency-notification')) {
+                    const notification = document.createElement('div');
+                    notification.className = 'fixed top-0 left-0 w-full bg-red-600 text-white text-center py-2 z-50 emergency-notification';
+                    notification.innerHTML = `
+                        <div class=\"flex items-center justify-center\">
+                            <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6 mr-2 animate-pulse\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">
+                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M13 16h-1v-4h-1m1-4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z\" />
+                            </svg>
+                            <span>EMERGENCY MODE ACTIVE</span>
+                            <button onclick=\"toggleEmergencyMode()\" class=\"ml-4 bg-white text-red-600 px-2 py-1 rounded text-sm\">Toggle Emergency Mode</button>
+                        </div>
+                    `;
+                    document.body.prepend(notification);
+                }
+            }
+        }
+    </script>
+`;

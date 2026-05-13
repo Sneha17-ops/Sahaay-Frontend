@@ -1,0 +1,570 @@
+export default `
+    <!-- Navigation -->
+    <nav class=\"glass-effect-dark sticky top-0 z-50\">
+        <div class=\"mx-auto px-4 sm:px-6 lg:px-8\">
+            <div class=\"flex items-center justify-between h-16\">
+                <div class=\"flex items-center\">
+                    <div class=\"flex-shrink-0\">
+                        <div class=\"h-10 w-10 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg\">
+                            <i class=\"fas fa-map-marked-alt text-white text-xl\"></i>
+                        </div>
+                    </div>
+                    <div class=\"ml-4 flex items-baseline space-x-4\">
+                        <a href=\"dashboard.html\" class=\"px-3 py-2 rounded-md text-sm font-medium bg-gradient-to-r from-blue-600 to-blue-700 text-white\">Dashboard</a>
+                        <a href=\"incidents.html\" class=\"px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200\">Incidents</a>
+                        <a href=\"resources.html\" class=\"px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200\">Resources</a>
+                        <a href=\"analytics.html\" class=\"px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200\">Analytics</a>
+                    </div>
+                </div>
+                <div class=\"flex items-center space-x-4\">
+                    <div class=\"relative\">
+                        <button id=\"profile-menu-button\" class=\"flex items-center space-x-2 focus:outline-none\">
+                            <img class=\"h-8 w-8 rounded-full\" src=\"assets/images/d3c09cde-dcda-4267-a7a0-d6b4668f08e0.jpg\" alt=\"Subhadeep Roy\">
+                            <span>Subhadeep Roy</span>
+                            <svg class=\"h-5 w-5\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\" fill=\"currentColor\">
+                                <path fill-rule=\"evenodd\" d=\"M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z\" clip-rule=\"evenodd\" />
+                            </svg>
+                        </button>
+                        
+                        <!-- Profile dropdown menu -->
+                        <div id=\"profile-dropdown\" class=\"hidden absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-gray-800 ring-1 ring-black ring-opacity-5 focus:outline-none z-10\" role=\"menu\" aria-orientation=\"vertical\" aria-labelledby=\"profile-menu-button\">
+                            <a href=\"profile.html\" class=\"block px-4 py-2 text-sm text-white hover:bg-gray-700\" role=\"menuitem\">Your Profile</a>
+                            <a href=\"settings.html\" class=\"block px-4 py-2 text-sm text-white hover:bg-gray-700\" role=\"menuitem\">Settings</a>
+                            <a href=\"index.html\" class=\"block px-4 py-2 text-sm text-white hover:bg-gray-700\" role=\"menuitem\">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class=\"flex-1\">
+        <div class=\"py-6\">
+            <div class=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8\">
+                <!-- Dashboard Header -->
+                <div class=\"flex justify-between items-center mb-6\">
+                    <h1 class=\"text-3xl font-bold text-white\">Emergency Response Dashboard</h1>
+                    <div class=\"flex space-x-3\">
+                        <a href=\"https://smcs.unosat.org/home\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"glossy-btn bg-gradient-to-r from-green-500 to-green-700 hover:from-green-600 hover:to-green-800 text-white px-4 py-2 rounded-lg shadow-lg transition-all duration-300 flex items-center\">
+                            <i class=\"fas fa-plus mr-2\"></i> New Incident
+                        </a>
+                        <button id=\"refresh-dashboard\" class=\"glossy-btn bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white px-4 py-2 rounded-lg shadow-lg transition-all duration-300 flex items-center\">
+                            <i class=\"fas fa-sync-alt mr-2\"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resource Stats -->
+                <div class=\"grid grid-cols-1 md:grid-cols-4 gap-6 mb-6\">
+                    <!-- Total Resources -->
+                    <div class=\"glass-card bg-gradient-to-br from-blue-500 to-blue-700 p-4 rounded-lg hover:scale-105 transition-all duration-300\">
+                        <h3 class=\"text-lg font-semibold mb-2\">Total Resources</h3>
+                        <div class=\"text-3xl font-bold\">124</div>
+                        <div class=\"flex justify-between items-center mt-2\">
+                            <span class=\"text-sm opacity-75\">Deployment Rate</span>
+                            <i class=\"fas fa-ambulance text-2xl\" aria-hidden=\"true\"></i>
+                            <span class=\"text-sm font-medium text-green-400\">+5.2%</span>
+                        </div>
+                        <div class=\"progress-bar\">
+                            <div class=\"progress-bar-fill success w-75\"></div>
+                        </div>
+                    </div>
+
+                    <!-- Active Incidents -->
+                    <div class=\"glass-card bg-gradient-to-br from-red-500 to-red-700 p-4 rounded-lg hover:scale-105 transition-all duration-300\">
+                        <h3 class=\"text-lg font-semibold mb-2\">Active Incidents</h3>
+                        <div class=\"text-3xl font-bold\">18</div>
+                        <div class=\"flex justify-between items-center mt-2\">
+                            <span class=\"text-sm opacity-75\">Response Rate</span>
+                            <i class=\"fas fa-exclamation-triangle text-2xl\" aria-hidden=\"true\"></i>
+                            <span class=\"text-sm font-medium text-red-400\">-2.3%</span>
+                        </div>
+                        <div class=\"progress-bar\">
+                            <div class=\"progress-bar-fill danger w-65\"></div>
+                        </div>
+                    </div>
+
+                    <!-- Response Time -->
+                    <div class=\"glass-card bg-gradient-to-br from-yellow-500 to-yellow-700 p-4 rounded-lg hover:scale-105 transition-all duration-300\">
+                        <h3 class=\"text-lg font-semibold mb-2\">Avg. Response Time</h3>
+                        <div class=\"text-3xl font-bold\">8.5 min</div>
+                        <div class=\"flex justify-between items-center mt-2\">
+                            <span class=\"text-sm opacity-75\">Improvement</span>
+                            <i class=\"fas fa-clock text-2xl\" aria-hidden=\"true\"></i>
+                            <span class=\"text-sm font-medium text-green-400\">+12.4%</span>
+                        </div>
+                        <div class=\"progress-bar\">
+                            <div class=\"progress-bar-fill warning w-82\"></div>
+                        </div>
+                    </div>
+
+                    <!-- Agencies -->
+                    <div class=\"glass-card bg-gradient-to-br from-purple-500 to-purple-700 p-4 rounded-lg hover:scale-105 transition-all duration-300\">
+                        <h3 class=\"text-lg font-semibold mb-2\">Active Agencies</h3>
+                        <div class=\"text-3xl font-bold\">32</div>
+                        <div class=\"flex justify-between items-center mt-2\">
+                            <span class=\"text-sm opacity-75\">Coordination</span>
+                            <i class=\"fas fa-building text-2xl\" aria-hidden=\"true\"></i>
+                            <span class=\"text-sm font-medium text-green-400\">+8.7%</span>
+                        </div>
+                        <div class=\"progress-bar\">
+                            <div class=\"progress-bar-fill success w-90\"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Filters -->
+                <div class=\"glass-card p-4 rounded-lg mb-6\">
+                    <div class=\"grid grid-cols-1 md:grid-cols-5 gap-4\">
+                        <div>
+                            <label for=\"resource-type\" class=\"block text-sm font-medium text-gray-300 mb-1\">Resource Type</label>
+                            <select id=\"resource-type\" title=\"Select resource type\" class=\"w-full rounded-lg bg-gray-800 border-gray-700 text-white px-3 py-2 focus:ring-blue-500 focus:border-blue-500\">
+                                <option value=\"all\">All Resources</option>
+                                <option value=\"ambulance\">Ambulance</option>
+                                <option value=\"fire-truck\">Fire Truck</option>
+                                <option value=\"helicopter\">Helicopter</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for=\"resource-status\" class=\"block text-sm font-medium text-gray-300 mb-1\">Resource Status</label>
+                            <select id=\"resource-status\" title=\"Select resource status\" class=\"w-full rounded-lg bg-gray-800 border-gray-700 text-white px-3 py-2 focus:ring-blue-500 focus:border-blue-500\">
+                                <option value=\"all\">All Statuses</option>
+                                <option value=\"available\">Available</option>
+                                <option value=\"responding\">Responding</option>
+                                <option value=\"on call\">On Call</option>
+                                <option value=\"busy\">Busy</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for=\"resource-location\" class=\"block text-sm font-medium text-gray-300 mb-1\">Location</label>
+                            <select id=\"resource-location\" title=\"Select location\" class=\"w-full rounded-lg bg-gray-800 border-gray-700 text-white px-3 py-2 focus:ring-blue-500 focus:border-blue-500\">
+                                <option value=\"all\">All Locations</option>
+                                <option value=\"delhi\">Delhi</option>
+                                <option value=\"mumbai\">Mumbai</option>
+                                <option value=\"kolkata\">Kolkata</option>
+                                <option value=\"chennai\">Chennai</option>
+                                <option value=\"bangalore\">Bangalore</option>
+                                <option value=\"hyderabad\">Hyderabad</option>
+                                <option value=\"ahmedabad\">Ahmedabad</option>
+                                <option value=\"pune\">Pune</option>
+                                <option value=\"jaipur\">Jaipur</option>
+                                <option value=\"lucknow\">Lucknow</option>
+                                <option value=\"chandigarh\">Chandigarh</option>
+                                <option value=\"amritsar\">Amritsar</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for=\"response-time\" class=\"block text-sm font-medium text-gray-300 mb-1\">Response Time</label>
+                            <select id=\"response-time\" title=\"Select response time\" class=\"w-full rounded-lg bg-gray-800 border-gray-700 text-white px-3 py-2 focus:ring-blue-500 focus:border-blue-500\">
+                                <option value=\"all\">All Times</option>
+                                <option value=\"5\">Under 5 min</option>
+                                <option value=\"10\">5-10 min</option>
+                                <option value=\"15\">10-15 min</option>
+                                <option value=\"more\">Over 15 min</option>
+                            </select>
+                        </div>
+                        <div class=\"flex items-end\">
+                            <button id=\"apply-filters\" class=\"glossy-btn bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white px-4 py-2 rounded-lg shadow-lg transition-all duration-300 w-full\">
+                                Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                    <div class=\"mt-4 flex justify-between items-center\">
+                        <div class=\"flex space-x-2\">
+                            <button id=\"standard-view\" class=\"map-view-btn glossy-btn bg-gradient-to-r from-blue-500 to-blue-700 text-white px-3 py-1 rounded-lg text-sm active\">
+                                <i class=\"fas fa-map mr-1\"></i> Standard View
+                            </button>
+                            <button id=\"satellite-view\" class=\"map-view-btn glossy-btn bg-gradient-to-r from-indigo-500 to-indigo-700 text-white px-3 py-1 rounded-lg text-sm\">
+                                <i class=\"fas fa-satellite mr-1\"></i> Satellite View
+                            </button>
+                            <button id=\"3d-view\" class=\"map-view-btn glossy-btn bg-gradient-to-r from-purple-500 to-purple-700 text-white px-3 py-1 rounded-lg text-sm\">
+                                <i class=\"fas fa-cube mr-1\"></i> 3D View
+                            </button>
+                        </div>
+                    </div>
+                    <div id=\"map\" class=\"map-container\"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src=\"js/config.js\"></script>
+    <script>
+        // Initialize the map
+        var map = L.map('map').setView([20.5937, 78.9629], 4);
+        
+        // Define tile layers - using reliable, widely available tile services
+        const standardLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        });
+        
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+            maxZoom: 19
+        });
+        
+        // Replacing OpenTopoMap with Esri World Topo Map for better reliability
+        const topoLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri &mdash; Source: Esri, USGS, NOAA',
+            maxZoom: 19
+        });
+        
+        // Add default tile layer
+        standardLayer.addTo(map);
+        
+        // Current active layer
+        let currentLayer = standardLayer;
+        
+        // Helper function to update active button styling
+        function updateActiveButton(activeButton) {
+            // Remove active class from all buttons
+            standardViewButton.classList.remove('active');
+            satelliteViewButton.classList.remove('active');
+            threeDViewButton.classList.remove('active');
+            
+            // Add active class to the clicked button
+            activeButton.classList.add('active');
+        }
+        
+        // Map view buttons
+        const standardViewButton = document.getElementById('standard-view');
+        const satelliteViewButton = document.getElementById('satellite-view');
+        const threeDViewButton = document.getElementById('3d-view');
+        
+        // Standard view button
+        standardViewButton.addEventListener('click', function() {
+            // Remove current layer
+            map.removeLayer(currentLayer);
+            
+            // Add standard layer
+            standardLayer.addTo(map);
+            currentLayer = standardLayer;
+            
+            // Update button styling
+            updateActiveButton(standardViewButton);
+            
+            console.log('Standard view activated');
+        });
+        
+        // Satellite view button
+        satelliteViewButton.addEventListener('click', function() {
+            // Remove current layer
+            map.removeLayer(currentLayer);
+            
+            // Add satellite layer
+            satelliteLayer.addTo(map);
+            currentLayer = satelliteLayer;
+            
+            // Update button styling
+            updateActiveButton(satelliteViewButton);
+            
+            console.log('Satellite view activated');
+        });
+        
+        // 3D view button (using topo layer as a visual alternative)
+        threeDViewButton.addEventListener('click', function() {
+            // Remove current layer
+            map.removeLayer(currentLayer);
+            
+            // Add topo layer
+            topoLayer.addTo(map);
+            currentLayer = topoLayer;
+            
+            // Update button styling
+            updateActiveButton(threeDViewButton);
+            
+            console.log('3D view (topo) activated');
+        });
+        
+        // Global variables to store resources and markers
+        let allResources = [];
+        let resourceMarkers = [];
+        let selectedFilters = {
+            type: 'all',
+            status: 'all',
+            location: 'all',
+            responseTime: 'all'
+        };
+
+        // Sample data for emergency resources
+        const indianCities = [
+            { name: \"Delhi\", lat: 28.6139, lng: 77.2090 },
+            { name: \"Mumbai\", lat: 19.0760, lng: 72.8777 },
+            { name: \"Kolkata\", lat: 22.5726, lng: 88.3639 },
+            { name: \"Chennai\", lat: 13.0827, lng: 80.2707 },
+            { name: \"Bangalore\", lat: 12.9716, lng: 77.5946 },
+            { name: \"Hyderabad\", lat: 17.3850, lng: 78.4867 },
+            { name: \"Ahmedabad\", lat: 23.0225, lng: 72.5714 },
+            { name: \"Pune\", lat: 18.5204, lng: 73.8567 },
+            { name: \"Jaipur\", lat: 26.9124, lng: 75.7873 },
+            { name: \"Lucknow\", lat: 26.8467, lng: 80.9462 },
+            { name: \"Chandigarh\", lat: 30.7333, lng: 76.7794 },
+            { name: \"Amritsar\", lat: 31.6340, lng: 74.8723 },
+            { name: \"Varanasi\", lat: 25.3176, lng: 82.9739 },
+            { name: \"Patna\", lat: 25.5941, lng: 85.1376 }
+        ];
+
+        const statuses = [\"available\", \"responding\", \"on call\", \"busy\"];
+        const ambulanceTypes = [\"Type I\", \"Type II\", \"Type III\", \"Type IV\"];
+        const fireTruckTypes = [\"Pumper\", \"Ladder\", \"Rescue\", \"Tanker\"];
+        const helicopterTypes = [\"Medevac\", \"Rescue\", \"Transport\", \"Surveillance\"];
+        const responseTimes = [2, 4, 6, 8, 10, 12, 15, 18, 20, 25, 30];
+
+        // Function to generate random resources
+        function generateResources() {
+            const resources = [];
+            
+            // Generate resources for each city
+            indianCities.forEach(city => {
+                // Add ambulances
+                for (let i = 0; i < 3; i++) {
+                    resources.push({
+                        id: `AMB-${city.name.substr(0, 3)}-${i+1}`,
+                        name: `Ambulance ${city.name.substr(0, 1)}${i+1}`,
+                        type: \"ambulance\",
+                        subType: ambulanceTypes[Math.floor(Math.random() * ambulanceTypes.length)],
+                        status: statuses[Math.floor(Math.random() * statuses.length)],
+                        location: city.name,
+                        hospital: `${city.name} General Hospital`,
+                        lat: city.lat + (Math.random() - 0.5) * 0.1,
+                        lng: city.lng + (Math.random() - 0.5) * 0.1,
+                        responseTime: responseTimes[Math.floor(Math.random() * responseTimes.length)],
+                        lastUpdate: new Date().toLocaleTimeString()
+                    });
+                }
+                
+                // Add fire trucks
+                for (let i = 0; i < 2; i++) {
+                    resources.push({
+                        id: `FT-${city.name.substr(0, 3)}-${i+1}`,
+                        name: `Fire Truck ${city.name.substr(0, 1)}${i+1}`,
+                        type: \"fire-truck\",
+                        subType: fireTruckTypes[Math.floor(Math.random() * fireTruckTypes.length)],
+                        status: statuses[Math.floor(Math.random() * statuses.length)],
+                        location: city.name,
+                        station: `${city.name} Fire Station`,
+                        lat: city.lat + (Math.random() - 0.5) * 0.1,
+                        lng: city.lng + (Math.random() - 0.5) * 0.1,
+                        responseTime: responseTimes[Math.floor(Math.random() * responseTimes.length)],
+                        lastUpdate: new Date().toLocaleTimeString()
+                    });
+                }
+                
+                // Add helicopters
+                if (Math.random() > 0.3) { // Not all cities have helicopters
+                    resources.push({
+                        id: `HC-${city.name.substr(0, 3)}-1`,
+                        name: `Helicopter ${city.name.substr(0, 1)}1`,
+                        type: \"helicopter\",
+                        subType: helicopterTypes[Math.floor(Math.random() * helicopterTypes.length)],
+                        status: statuses[Math.floor(Math.random() * statuses.length)],
+                        location: city.name,
+                        base: `${city.name} Helipad`,
+                        lat: city.lat + (Math.random() - 0.5) * 0.1,
+                        lng: city.lng + (Math.random() - 0.5) * 0.1,
+                        responseTime: responseTimes[Math.floor(Math.random() * responseTimes.length)],
+                        lastUpdate: new Date().toLocaleTimeString()
+                    });
+                }
+            });
+            
+            return resources;
+        }
+
+        // Load resources and display them on the map
+        function loadAndDisplayResources() {
+            allResources = generateResources();
+            filterAndDisplayResources();
+            updateStats();
+        }
+
+        // Clear all markers from the map
+        function clearMarkers() {
+            resourceMarkers.forEach(marker => map.removeLayer(marker));
+            resourceMarkers = [];
+        }
+
+        // Helper function to get color class based on status
+        function getStatusColor(status) {
+            switch(status) {
+                case 'available': return 'text-green-500';
+                case 'responding': return 'text-yellow-500';
+                case 'on call': return 'text-blue-500';
+                case 'busy': return 'text-red-500';
+                default: return 'text-gray-500';
+            }
+        }
+
+        // Function to filter resources based on selected criteria
+        function filterResources() {
+            let filteredResources = allResources;
+            
+            // Filter by type
+            if (selectedFilters.type !== 'all') {
+                filteredResources = filteredResources.filter(res => res.type === selectedFilters.type);
+            }
+            
+            // Filter by status
+            if (selectedFilters.status !== 'all') {
+                filteredResources = filteredResources.filter(res => res.status === selectedFilters.status);
+            }
+            
+            // Filter by location
+            if (selectedFilters.location !== 'all') {
+                filteredResources = filteredResources.filter(res => res.location.toLowerCase() === selectedFilters.location.toLowerCase());
+            }
+            
+            // Filter by response time
+            if (selectedFilters.responseTime !== 'all') {
+                if (selectedFilters.responseTime === '5') {
+                    filteredResources = filteredResources.filter(res => res.responseTime < 5);
+                } else if (selectedFilters.responseTime === '10') {
+                    filteredResources = filteredResources.filter(res => res.responseTime >= 5 && res.responseTime < 10);
+                } else if (selectedFilters.responseTime === '15') {
+                    filteredResources = filteredResources.filter(res => res.responseTime >= 10 && res.responseTime < 15);
+                } else if (selectedFilters.responseTime === 'more') {
+                    filteredResources = filteredResources.filter(res => res.responseTime >= 15);
+                }
+            }
+            
+            return filteredResources;
+        }
+        
+        // Function to display filtered resources on the map
+        function filterAndDisplayResources() {
+            clearMarkers();
+            const filteredResources = filterResources();
+            displayResourcesOnMap(filteredResources);
+            updateStats(filteredResources);
+        }
+
+        // Function to display resources on the map
+        function displayResourcesOnMap(resources) {
+            resources.forEach(resource => {
+                // Create custom icon based on resource type
+                let customIcon;
+                
+                if (resource.type === 'ambulance') {
+                    customIcon = L.icon({
+                        iconUrl: 'assets/images/360_F_224147570_dbcFAwKudSWfP1wmHDbSu3ir5ZGzJAJn.jpg',
+                        iconSize: [32, 32],
+                        iconAnchor: [16, 16],
+                        popupAnchor: [0, -16]
+                    });
+                } else if (resource.type === 'fire-truck') {
+                    customIcon = L.icon({
+                        iconUrl: 'assets/images/paw-patrol-ultimate-rescue-fire-truck.webp',
+                        iconSize: [32, 32],
+                        iconAnchor: [16, 16],
+                        popupAnchor: [0, -16]
+                    });
+                } else if (resource.type === 'helicopter') {
+                    customIcon = L.icon({
+                        iconUrl: 'assets/images/object-on-white-toy-model-helicopter-B087F2.jpg',
+                        iconSize: [32, 32],
+                        iconAnchor: [16, 16],
+                        popupAnchor: [0, -16]
+                    });
+                }
+                
+                // Create marker
+                const marker = L.marker([resource.lat, resource.lng], {
+                    icon: customIcon
+                }).addTo(map);
+                
+                // Add popup with resource information
+                marker.bindPopup(`
+                    <div class=\"p-3 bg-gray-100 rounded-lg text-gray-900 shadow-lg\">
+                        <h3 class=\"font-bold text-blue-800 text-lg\">${resource.name}</h3>
+                        <div class=\"mt-2 text-sm\">
+                            <p><strong>ID:</strong> ${resource.id}</p>
+                            <p><strong>Type:</strong> ${resource.subType}</p>
+                            <p><strong>Status:</strong> <span class=\"font-semibold ${getStatusColor(resource.status)}\">${resource.status}</span></p>
+                            <p><strong>Location:</strong> ${resource.location}</p>
+                            <p><strong>Response Time:</strong> ${resource.responseTime} min</p>
+                            <p><strong>Last Update:</strong> ${resource.lastUpdate}</p>
+                        </div>
+                    </div>
+                `);
+                
+                // Store marker reference
+                resourceMarkers.push(marker);
+                
+                // Simulate movement for real-time effect
+                simulateMovement(marker, resource);
+            });
+        }
+
+        // Function to simulate resource movement
+        function simulateMovement(marker, resource) {
+            // Set an interval to update position every few seconds
+            setInterval(() => {
+                // Generate small random movement
+                const latChange = (Math.random() - 0.5) * 0.01;
+                const lngChange = (Math.random() - 0.5) * 0.01;
+                
+                // Update marker position
+                const newLat = marker.getLatLng().lat + latChange;
+                const newLng = marker.getLatLng().lng + lngChange;
+                
+                // Animate the movement
+                marker.setLatLng([newLat, newLng]);
+            }, 5000 + Math.random() * 5000); // Random interval between 5-10 seconds
+        }
+
+        // Function to update statistics in KPI cards
+        function updateStats(resources = allResources) {
+            // Update KPI cards with resource statistics
+            const totalResources = resources.length;
+            const availableCount = resources.filter(res => res.status === 'available').length;
+            const respondingCount = resources.filter(res => res.status === 'responding').length;
+            const busyCount = resources.filter(res => res.status === 'busy').length;
+            
+            // You can update your KPI cards here
+            // For example:
+            document.querySelector('.grid-cols-4 .text-3xl').textContent = totalResources;
+        }
+
+        // Set up event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize profile dropdown functionality
+            const profileMenuButton = document.getElementById('profile-menu-button');
+            const profileDropdown = document.getElementById('profile-dropdown');
+            
+            if (profileMenuButton && profileDropdown) {
+                profileMenuButton.addEventListener('click', () => {
+                    profileDropdown.classList.toggle('hidden');
+                });
+                
+                // Close the dropdown when clicking outside
+                document.addEventListener('click', (event) => {
+                    if (!profileMenuButton.contains(event.target) && !profileDropdown.contains(event.target)) {
+                        profileDropdown.classList.add('hidden');
+                    }
+                });
+            }
+            
+            // Set up filter event listeners
+            const applyFiltersButton = document.getElementById('apply-filters');
+            if (applyFiltersButton) {
+                applyFiltersButton.addEventListener('click', () => {
+                    // Get selected filter values
+                    selectedFilters.type = document.getElementById('resource-type').value;
+                    selectedFilters.status = document.getElementById('resource-status').value;
+                    selectedFilters.location = document.getElementById('resource-location').value;
+                    selectedFilters.responseTime = document.getElementById('response-time').value;
+                    
+                    // Apply filters
+                    filterAndDisplayResources();
+                });
+            }
+            
+            // Load and display resources initially
+            loadAndDisplayResources();
+            
+            // Refresh data every 60 seconds
+            setInterval(loadAndDisplayResources, 60000);
+        });
+    </script>
+`;
